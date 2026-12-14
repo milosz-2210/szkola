@@ -1,0 +1,99 @@
+﻿<Window x:Class="SerwisKomputerowy_WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Serwis IT"
+        Height="520" Width="850"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="5">
+
+            <TextBlock Text="Dane klienta i urzadzenia"
+                       FontSize="18" FontWeight="Bold"/>
+
+            <TextBlock Text="Nazwa klienta"/>
+            <TextBox x:Name="txtKlient" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Model sprzetu"/>
+            <TextBox x:Name="txtModel" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Opis usterki"/>
+            <TextBox x:Name="txtUsterka" Height="55"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Margin="0,3,0,8"/>
+
+            <TextBlock Text="Rodzaj klienta" FontWeight="Bold"/>
+
+            <RadioButton x:Name="rbPrywatny"
+                         Content="Osoba prywatna"
+                         IsChecked="True"/>
+
+            <RadioButton x:Name="rbFirma"
+                         Content="Firma / Instytucja"/>
+
+            <TextBlock Text="Uslugi serwisowe"
+                       FontWeight="Bold" Margin="0,8,0,3"/>
+
+            <CheckBox x:Name="chkChlodzenie"
+                      Content="Czyszczenie chlodzenia (80 zl)"/>
+
+            <CheckBox x:Name="chkSystem"
+                      Content="Instalacja systemu (120 zl)"/>
+
+            <CheckBox x:Name="chkDane"
+                      Content="Odzyskiwanie danych (200 zl)"/>
+
+            <CheckBox x:Name="chkDiagnostyka"
+                      Content="Diagnostyka (50 zl)"/>
+
+            <TextBlock Text="Priorytet" FontWeight="Bold"
+                       Margin="0,8,0,0"/>
+
+            <Slider x:Name="sldPriorytet"
+                    Minimum="1" Maximum="3"
+                    Value="1" TickFrequency="1"
+                    IsSnapToTickEnabled="True"
+                    ValueChanged="sldPriorytet_ValueChanged"/>
+
+            <TextBlock x:Name="lblPriorytet"
+                       Text="Standard (+0%)"/>
+
+            <TextBlock Text="Koszt koncowy:"/>
+
+            <TextBlock x:Name="lblKoszt"
+                       Text="0,00 zl"
+                       FontSize="18"
+                       FontWeight="Bold"/>
+
+            <Button Content="Oblicz koszt"
+                    Click="btnOblicz_Click"
+                    Margin="0,8,0,3"/>
+
+            <Button Content="Zatwierdz zlecenie"
+                    Click="btnZatwierdz_Click"/>
+
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Margin="10,5,5,5">
+
+            <TextBlock Text="Lista przyjetych zlecen"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+            <ListBox x:Name="lstZlecenia" Height="370"/>
+
+            <Button Content="Eksportuj raport (.txt)"
+                    Click="btnEksportuj_Click"
+                    Height="35"
+                    Margin="0,10,0,0"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
