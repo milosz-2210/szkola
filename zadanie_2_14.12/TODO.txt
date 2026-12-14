@@ -1,0 +1,4 @@
+jak wypisac to do 2 miejsc po przecinku
+Jak zworocic pojedynczy wiersz tekstowy sformatowany 
+jak napisac funkcje dodajZlecenie()
+pomoz napisac mi main 
